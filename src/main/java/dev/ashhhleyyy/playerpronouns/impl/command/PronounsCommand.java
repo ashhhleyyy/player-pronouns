@@ -6,17 +6,18 @@ import dev.ashhhleyyy.playerpronouns.api.Pronouns;
 import dev.ashhhleyyy.playerpronouns.api.PronounsApi;
 import dev.ashhhleyyy.playerpronouns.impl.PlayerPronouns;
 import dev.ashhhleyyy.playerpronouns.impl.data.PronounList;
-import me.lucko.fabric.api.permissions.v0.Permissions;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionLevel;
 
 import java.util.Map;
 
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
+import static net.minecraft.commands.arguments.StringArgument.getString;
 import static dev.ashhhleyyy.playerpronouns.impl.command.PronounsArgument.pronouns;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
@@ -57,7 +58,7 @@ public class PronounsCommand {
                                 })
                         )
                 ).then(literal("reload-config")
-                        .requires(ctx -> Permissions.check(ctx, "playerpronouns.reload_config", PermissionLevel.OWNERS))
+                        .requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath(PlayerPronouns.MOD_ID, "reload_config"), PermissionLevel.OWNERS))
                         .executes(ctx -> {
                             PlayerPronouns.reloadConfig();
                             ctx.getSource().sendSuccess(() -> Component.literal("Reloaded the config!").withStyle(ChatFormatting.GREEN), true);
